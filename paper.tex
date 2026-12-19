@@ -1,0 +1,793 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=30mm,right=30mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf]
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\definecolor{ink}{HTML}{182E42}
+\definecolor{sea}{HTML}{006355}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={A neighbourhood potential for tetrahedron packings},pdfauthor={Javi Lopez}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\linespread{1.24}
+\setlength{\emergencystretch}{2em}
+\newcommand{\repo}{\href{https://github.com/Javilop/erdos-719-johnson-potential}{\texttt{github.com/Javilop/erdos-719-johnson-potential}}}
+\newcommand{\heading}[1]{\par\noindent{\color{sea}\bfseries #1}\enspace}
+\newcommand{\sect}[2]{\par\medskip{\color{sea}\large\bfseries #1\quad #2}\par\nopagebreak\smallskip}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{sea}\textsc{Erdős Problem 719}}
+\fancyhead[R]{\small\color{ink}A neighbourhood potential}
+\fancyfoot[L]{\small\color{ink}Javi Lopez\quad /\quad 19 December 2026}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\clubpenalty=10000\widowpenalty=10000\raggedbottom
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\hole}{\mathcal D}
+\newcommand{\db}[2]{\binom{#1}{#2}}
+\newcommand{\ol}{\mathbin{\backslash}}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\proofend}{\hfill$\square$}
+\begin{document}
+\setlength{\abovedisplayskip}{9pt}
+\setlength{\belowdisplayskip}{6pt}
+
+{\fontsize{21}{26}\selectfont\bfseries\color{ink}
+A neighbourhood potential\\for tetrahedron packings\par}
+\vspace{2mm}
+{\large Javi Lopez}\hfill 19 December 2026\par
+\medskip
+
+\heading{Abstract}
+We prove the rank-three Erdős–Sauer decomposition bound on
+twenty-five and twenty-six points. We give a lower bound for
+packings in a family of sets from the degrees of their faces.
+In the Johnson graph, two distinct nonadjacent sets have at most four
+common neighbours. We count the occasions on which two of
+these neighbours are lost together. The proof also gives
+lower bounds on two consecutive increments of the Turán number
+of the tetrahedron. All finite comparisons have integer certificates.
+
+\sect{1}{The result}
+
+Write $T_n$ for the largest size of a family of triples on $n$
+points containing no tetrahedron. A tetrahedron consists of all
+four triples on a four-set. A packing of tetrahedra uses no
+triple twice.
+
+\heading{Theorem 1}
+\emph{If $\HH$ has $h$ triples on $n=25$ or $26$ points and
+its largest packing has size $m$, then}
+\[
+                         h-3m\le T_n .
+\]
+Indeed this gives a partition into $m$ tetrahedra and $h-4m$
+single triples, using at most $T_n$ complete three-graphs.
+Together with~\cite[Section 1]{rot} this proves the rank-three
+case of Erdős Problem~719~\cite{er} through order twenty-six.
+
+The packing lemma in Sections 2–3 applies to arbitrary families
+of uniform sets. Sections 4–8 apply it to the tetrahedra of $\HH$.
+
+\heading{Materials}
+The article, exact certificates and code are at
+\begin{center}\repo.\end{center}
+
+\newpage
+\sect{2}{Two losses from the same outside point}
+
+Let $\FF$ be a finite family of $k$-sets, $k\ge2$. Call a member a row,
+a $(k-1)$-subset of a row a face, and distinct rows sharing a
+face neighbours. For a row $B$ and $i\in B$, let $d_i$ count
+its neighbours of the form $B-i+x$, using $-$ and $+$ to remove
+and adjoin points. Put $\mathbf d=(d_i:i\in B)$ and $D=\sum_i d_i$.
+Fix a positive integer bound $s$ for all entries. Write
+$y_+=\max(y,0)$ and take an ordering of the points of each
+row to index its entries.
+
+For $1\le x\le s$ choose $A_x\ge0$ and any real function $F_x$
+on the integers from $0$ through $(k-1)s$. Write
+\[
+ F_x^\star(h)=\max_j \{F_x(j)-hj\}.
+\]
+Let $W$ be nonnegative and symmetric on $\{0,\ldots,s\}^k$.
+At each profile choose $h_i\ge0$ and, for $i\ne j$ with
+$d_i,d_j>0$, choose $0\le\gamma_{ij}\le A_{d_i}$. Use
+$\gamma_{ij}=0$ if either entry is zero. For positive entries put
+\[
+ Z_{ij}=A_{d_i}(\min(d_i,d_j)-1)-(A_{d_i}-\gamma_{ij})(d_i-1).
+\]
+
+\heading{Packing lemma}
+\emph{Suppose that, for every profile, every $i\ne j$ and all
+integers $0\le u\le\min(2,d_i)$, $0\le v\le\min(2,d_j)$,}
+\begin{align}
+ W(\mathbf d-u\mathbf e_i-v\mathbf e_j)\ge{}&
+  W(\mathbf d)+uh_i+vh_j\notag\\
+ &+\min(u,v)(\gamma_{ij}+\gamma_{ji}). \label{eq:drop}
+\end{align}
+\emph{Here $\mathbf e_i$ is the $i$th unit vector. Suppose also}
+\begin{align}
+ (1+D)W(\mathbf d)\le{}&1+\sum_{i:d_i>0}d_i
+                \{F_{d_i}(D-d_i)-F_{d_i}^\star(h_i)\}\notag\\
+ &-\sum_{\substack{i<j\\d_i,d_j>0}}
+      \min(d_i,d_j)\pos{h_i+h_j-Z_{ij}-Z_{ji}}.\label{eq:transfer}
+\end{align}
+\emph{Then $\FF$ has at least $\sum_{B\in\FF}W(\mathbf d(B))$
+rows no two of which share a face.}
+
+\newpage
+\sect{3}{Proof of the packing lemma}
+
+For each $X\in\FF$ in turn, consider removing $X$ and its
+neighbours. Sum the decreases of the potential
+$\sum_B W(\mathbf d(B))$ over all choices of $X$. A given row $B$
+is removed $1+D$ times, contributing the left side
+of~\eqref{eq:transfer}.
+
+If $B$ survives but loses a neighbour, then $B$ and $X$ differ in
+exactly two points. Write $B\ol X=\{i,j\}$ and
+$X\ol B=\{x,y\}$. The lost neighbours are the available
+substitutions of $i$ or $j$ by $x$ or $y$. Write $u,v$ for
+their counts at $i,j$ respectively. Each lost neighbour gives
+a gain of at least $h_i$ or $h_j$ by~\eqref{eq:drop}.
+Each outside point allowing both substitutions gives an extra
+$\gamma_{ij}+\gamma_{ji}$, since at most $\min(u,v)$ points do.
+We split this extra gain between the two directed substitutions.
+
+\heading{Counting a directed gain}
+Fix neighbours $B$ and $U=B-i+x$. They have a common entry
+$d=d_i(B)=d_x(U)$. For $j\in B\cap U$ write
+\[
+                 e_j=\mathbf 1_{\{B-j+x\in\FF\}} .
+\]
+This test is symmetric, since $B-j+x=U-j+i$.
+Among the $d_j(U)$ rows $X$ obtained by replacing $j$ in $U$,
+exactly $d_j(U)-e_j$ leave $B$ alive. Only the replacement
+by $i$ could remove $B$. Each choice removes $U$. If $e_j=1$ it also removes
+$B-j+x$.
+
+Consequently the gain at $B$ assigned to $U$, summed over $X$,
+is at least
+\[
+ h_i\left(D(U)-d-\sum_j e_j\right)
+       +\sum_{j:e_j=1}\gamma_{ij}(d_j(U)-1).
+\]
+Here all prices refer to $B$. For a simultaneous loss the
+other directed price $\gamma_{ji}$ is assigned to $B-j+x$.
+
+\newpage
+\heading{Transferring the gain}
+Use
+\[
+ h_i(D(U)-d)\ge F_d(D(U)-d)-F_d^\star(h_i).
+\]
+Transfer the first term on the right to $U$. The term received
+at $B$ by the reverse transfer is $F_d(D(B)-d)$.
+Whenever $e_j=1$ we have $d_j(U),d_j(B)\ge1$ and
+\[
+ \gamma_{ij}(d_j(U)-1)
+ \ge A_d(\min(d,d_j(U))-1)-(A_d-\gamma_{ij})(d-1).
+\]
+This follows by first truncating $d_j(U)$ at $d$ and then using
+$A_d\ge\gamma_{ij}$. Transfer the term with $\min(d,d_j(U))$
+to $U$. The term received at $B$ together with the retained
+term gives exactly $Z_{ij}$.
+
+At $B$, two distinct classes of substitutions $i,j$ share at
+most $\min(d_i,d_j)$ outside points. Each shared point gives
+the two directed charges $h_i-Z_{ij}$ and $h_j-Z_{ji}$ in the
+decrease of the potential. For an upper bound we may replace
+their sum by its positive part. By~\eqref{eq:transfer} the
+sum of all decreases is at most $|\FF|$.
+
+For a nonempty family there is a choice of $X$ costing at most
+one. By induction on the number of rows, pack the surviving
+family and add $X$. The empty family starts the induction.
+\proofend
+
+\heading{Finite input}
+In the application $k=4$ and all values of $W$, prices and
+function values in Section 2 are stored or computed in units
+of $1/K$, where $K=10^{14}$. The degree entries themselves
+are unscaled integers. For a given table of $W$ and $F$,
+the checker in \texttt{ci/potential.py} constructs witness
+prices as follows. Its final tests are the inequalities in
+Section 2, using all profiles, all losses and all nodes of
+each function.
+
+
+\newpage
+\heading{Witnesses for the packing lemma}
+At a positive entry $x=d_i$ choose an initial $h_i$ equal to the
+smaller of $W(\mathbf d-\mathbf e_i)-W(\mathbf d)$ and the
+increment $F_x(j)-F_x(j-1)$, where
+\[
+ j=\max\left(1,\left\lceil
+               \frac{\sum_{r\ne i}\min(d_r,x)}x
+             \right\rceil\right).
+\]
+Use one price for equal entries. Check the losses in
+\eqref{eq:drop} provisionally with all $\gamma$ zero. If a
+proposed payment is too high, reduce the prices involved in
+the same proportion, rounding down. This is just a rule to
+propose values. All inequalities are then tested directly.
+
+For each pair with $0<x=d_i\le y=d_j$, take the minimum of
+\[
+ \left\lfloor
+ \frac{K[W(\mathbf d-u\mathbf e_i-v\mathbf e_j)
+            -W(\mathbf d)-uh_i-vh_j]}{\min(u,v)}
+ \right\rfloor
+\]
+over the positive losses $u,v$ in~\eqref{eq:drop}.
+This is the budget for $K(\gamma_{ij}+\gamma_{ji})$. Give
+$K\gamma_{ji}$ as much as possible up to $KA_y$, then give
+$K\gamma_{ij}$ as much as possible of the balance up to $KA_x$.
+For equal degrees use the coordinate order of the sorted tuple.
+Check~\eqref{eq:transfer} by direct maximisation over the nodes
+of every $F_x$.
+
+For the tables of Section 6, put $b_0=1$, and for $j>0$ set
+\[
+ b_j=\frac{4+c_j b_{j-1}}{4(j+1)+c_j},\qquad
+ c_j=3j\pos{j-4}.
+\]
+In the tables marked \texttt{crossing} use
+\[
+ A_x=\frac1K\left\lfloor
+      \frac{2(4x+1)}{33}K(b_{4x-2}-2b_{4x-1}+b_{4x})
+      \right\rfloor.
+\]
+Use $A_x=0$ elsewhere.
+
+\newpage
+\sect{4}{Increments of the Turán number}
+
+For reference, the cyclic construction divides the points as
+evenly as possible into classes indexed by $\mathbb Z/3\mathbb Z$,
+taking triples of three colours and triples with two points
+of colour $i$ and one of colour $i+1$. If the class sizes are
+$r_j=\lfloor(n+2-j)/3\rfloor$ for $j=0,1,2$, its size is
+\[
+                  C_n=r_0r_1r_2+\sum_j\db{r_j}2 r_{j+1}.
+\]
+Every four-set misses a triple, so $T_n\ge C_n$.
+
+\heading{Lemma}
+\emph{We have $T_n-T_{n-1}\ge\Delta_n$ for both rows below.
+The last two columns give $A=\binom{n-1}2-\Delta_n-23$
+and $D_n=\binom n3-C_n-1$.}
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$n$ & $C_n$ & $\Delta_{n-1}$ & $\Delta_n$ & $A$ & $D_n$\\
+\midrule
+25&1340&140&153&100&959\\
+26&1512&153&166&111&1087\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\heading{Proof}
+Take the rows in order, starting with $\Delta_{24}=140$
+from~\cite[Section 2]{rot}. Suppose $T_n-T_v\le\delta$ with
+$v=n-1$ and $\delta=\Delta_n-1$. In an extremal
+tetrahedron-free family on $v$ points, call missing triples holes.
+Their number is at most $z_*=\binom v3-C_n+\delta$.
+
+For each point $x$ let $e$ be its degree in the family and $G_x$
+the graph of pairs forming holes with $x$. This graph has
+$N=v-1$ points and $M=\binom N2-e$ edges. Deleting $x$ shows
+$e\ge\Delta_{n-1}$. Clone $x$, adding also the triples on both
+copies with each point of a clique in $G_x$. This creates no
+tetrahedron, since any tetrahedron through both copies would
+need a nonedge of $G_x$ within the clique.
+Thus $e+\omega(G_x)\le\delta$, where $\omega$ denotes clique
+number. Since $\delta<\binom N2$, we have $e\le\delta-2$.
+
+\newpage
+\heading{Three score tables}
+Start with $10^{17}$ for each hole in each six-set containing it.
+The sum is at most $10^{17}\binom{v-3}3 z_*$. We add terms of
+nonpositive total. Their integer multipliers are in the files
+\texttt{increment-25.json} and \texttt{increment-26.json}. An
+absent coefficient means zero. The keys for $U,J,P$ in the
+file field \texttt{minima} are \texttt{h,g,t}, respectively.
+The prices $\lambda,\mu,\zeta,\rho$ have keys \texttt{link},
+\texttt{deg}, \texttt{Z} and \texttt{cov}.
+
+\heading{Six-sets, minimum $U$}
+On a six-set subtract a price $\lambda(g)$ for each of the six
+graphs $g$ induced in $G_x$ by the other five points. Also
+subtract the nonnegative multiples in \texttt{forms} of the
+square expansions of~\cite[Section 5]{squares}, at order $v$.
+Their sums over six-sets are nonnegative. It suffices to check
+the $964$ types of six-sets in which every four-set contains
+a hole.
+
+\heading{Five-sets of $G_x$, minimum $J$}
+For $\Delta_{n-1}\le e\le\delta-2$ consider every type $g$
+of graph on five points with $\omega(g)\le\delta-e$.
+Write $k_j(g)$ for its number of $j$-cliques. Add
+\[
+ \lambda(g)+\sum_{y\in g}\mu(e,\deg_g y)
+              +\sum_{j=2}^4(j+1)\zeta(e,j)k_{j+1}(g),
+\]
+where $\zeta(e,j)\ge0$. For each triple in $g$, let $i,r,l$
+count the edges internal to it, crossing to the other two points,
+and internal to those two points, respectively. Add
+\[
+ \rho(e,i)\left[2i+(N-3)r+2\db{N-3}2 l-2M\right].
+\]
+This last contribution sums to zero. Fix the triple and sum over
+all five-sets containing it. Each internal edge occurs
+$\binom{N-3}2$ times, each crossing edge $N-4$ times and each
+disjoint edge once. Each contributes $2\binom{N-3}2$ in total.
+
+\newpage
+\heading{Ordered pairs $(x,y)$, minimum $P$}
+Put $t=\deg_{G_x}y$ and $l=\delta-e-1$. Write $Z_j(t,l)$ for
+the number of $j$-cliques in the complete $l$-partite graph on
+$t$ vertices with part sizes differing by at most one. For all
+permitted $e$ and $0\le t\le N-1$ use the score
+\[
+ -\sum_{i=0}^4\db ti\db{N-1-t}{4-i}\mu(e,i)
+ -\sum_{j=2}^4\db{N-1-j}{4-j}\zeta(e,j)Z_j(t,l).
+\]
+The first term cancels the charges to degrees in five-sets.
+The neighbours of $y$ in $G_x$ induce a graph of clique number
+at most $l$. Thus $Z_j(t,l)$ bounds their $j$-clique count
+by Zykov's theorem. Each such clique gives a $(j+1)$-clique
+with the point $y$ distinguished, in $\binom{N-1-j}{4-j}$
+five-sets. This proves the claimed sign of the sum.
+
+For completeness, to maximise $j$-cliques under a clique bound,
+group vertices with identical open neighbourhoods. If two classes
+are nonadjacent, make one a copy of the other, choosing to keep
+the larger number of $j$-cliques per vertex. No clique met both
+classes before the change, and the clique bound is preserved.
+The number of classes drops. This gives a complete multipartite
+graph with at most $l$ parts. Allowing empty parts, moving a
+vertex between two parts to reduce an imbalance of at least two
+increases their product and preserves their sum, so it cannot
+decrease the $j$-clique count.
+
+\heading{Comparison}
+The sum of the three tables is at least
+$B=\binom v6(U+6J)+vNP$. Here are the exact minima combined
+and their comparison after dividing only the target by $10^{17}$.
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$n$ & $z_*$ & $\binom{v-3}3 z_*$ & $B$\\
+\midrule
+25&836&$1\,111\,880$&$111\,220\,390\,384\,600\,774\,257\,592$\\
+26&953&$1\,467\,620$&$146\,847\,270\,001\,716\,979\,663\,200$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both rows give a contradiction.\proofend
+
+\newpage
+\sect{5}{The first failing family}
+
+Suppose Theorem 1 fails. Choose the first failing order $n$
+and then a counterexample $\HH$ with the fewest triples. Let
+$\FF$ be its family of tetrahedra, regarded as four-sets, and
+$F=|\FF|$. Let $d$ count the holes of $\HH$, with $d_v$ at
+point $v$ and $t_p$ at pair $p$. We have
+\begin{equation}
+                    d+3m\le D_n .
+\label{eq:target}
+\end{equation}
+The number $\tau(\FF)$ of triples needed to cover $\FF$ by
+inclusion exceeds $3m$, since deleting such a cover leaves
+a tetrahedron-free family with at least $h-3m>T_n$ triples.
+By~\cite[Section 1]{tight},
+\begin{equation}
+                             m\ge30 .
+\label{eq:thirty}
+\end{equation}
+
+Call points or triples in some row active. There are $a$ active
+points. Mark the other $b=n-a$ points. Let $c_f$ be the number
+of rows containing a present triple $f$. An active triple has
+$c_f\ge2$. Otherwise removing the other three faces of its only
+row leaves a family whose every packing extends by that row.
+This would give a smaller counterexample.
+
+For an active point $v$ let $T_v'$ be the triples opposite $v$
+in the rows containing it. In this link, packing and covering
+refer to pairs. Write $p_v$ for the maximum packing size.
+For every such packing $P$, covering $T_v'\ol P$ costs at
+least $2p_v+1$ pairs. Indeed, buying the triples in $P$ and
+lifting the covering pairs through $v$ destroys every row at $v$.
+A surviving row avoids all the opposite faces in $P$.
+A packing in the remainder extends by the lifts of $P$, so a
+cost of at most $3p_v$ triples is impossible by minimality.
+The deletion theorem~\cite[Theorem 1]{ten} gives $p_v\ge11$.
+We have $a\ge14$ by~\cite[Section 1]{defects}. In fact any
+four-set whose triples all occur in rows is itself a row, so
+the family $\FF$ has no defects in the sense of that theorem.
+
+For an inactive point put $p_v=0$. Deleting $v$ and the
+triples of $P$, with $P$ empty if $v$ is inactive, gives
+\[
+ h-\left(\db{n-1}2-d_v\right)-p_v\le T_{n-1}+3(m-p_v)
+\]
+by the preceding order, starting with~\cite[Section 1]{rot}.
+Recall that $h-3m\ge T_n+1\ge T_{n-1}+\Delta_n+1$.
+Thus $d_v\le A+22-2p_v$.
+
+\newpage
+\heading{When $m\le34$}
+We claim $p_v\ge12$ at every active point in this case.
+Here are the details of the extra unit argument
+from~\cite[Section 26]{tight} in the present setting.
+
+If the other link triples after a maximum packing $P$ were
+covered for $2p_v+1$ pairs, consider the rows left after
+deleting the lifts of $P$ and all their neighbours.
+Every row through $v$ touches the lifted packing, by maximality.
+The deleted rows are covered by at most $3p_v+1$ triples as
+above. The remaining rows therefore need at least $3(m-p_v)$
+triples in a cover, and pack at most $m-p_v\le23$ rows.
+By the equality theorem~\cite[Section 1]{tight}, they pack
+exactly $m-p_v$ rows and are a system of $m-p_v$ complete
+five-point blocks with disjoint triple sets. Every triple of
+$P$ has another extension since all active triples have degree
+at least two. The point-link lemma~\cite[Section 2]{tight}
+now gives $\tau(\FF)\le3m$, a contradiction.
+
+Thus every such deletion in $T_v'$ leaves a covering cost
+of at least $2p_v+2$. If $p_v=11$, delete one link triple
+$Q$ with its neighbours. These cost at most three pairs.
+The remainder costs at least $24-3=21$ pairs, so packs at least
+ten triples by~\cite{nine} and at most ten by adjoining $Q$.
+By~\cite[Theorem 1]{ten} we can choose ten packed triples with
+their remainder covered for twenty pairs. Adjoin $Q$ and use
+its three pairs, giving a maximum packing with the other triples
+covered for at most $23$ pairs, a contradiction.
+
+\heading{Size of the shadow}
+Each active link has at least $52$ active pairs. If there were
+at most $51$, their graph could be properly coloured with ten
+colours. In a minimum colouring every two colour classes have
+an edge between them. Split the ten colours uniformly into two
+groups of five, allowing empty colour classes. On average at
+most $51\cdot4/9<23$ edges are internal. These cover the
+link triples. This contradicts the preceding lower bound
+$2p_v+1\ge23$, which holds for all $m$.
+
+For $m\le34$ we have at least $58$ active pairs. At most $57$
+would allow eleven colours, split five and six with at most
+$57\cdot25/55<26$ internal edges on average. This contradicts
+the strengthened lower bound $2p_v+2\ge26$.
+
+\newpage
+\heading{The interval for the number of holes}
+Write $H=A+22$. From~\eqref{eq:target} and~\eqref{eq:thirty},
+and by summing $d_v\le H-2p_v$, we obtain
+\begin{align}
+ d\le u=\min\bigg(&D_n-90,\left\lfloor\frac{nH-22a}{3}\right\rfloor,
+ \notag\\
+ &\max\left(D_n-105,
+             \left\lfloor\frac{nH-24a}{3}\right\rfloor\right)\bigg).
+\label{eq:upper}
+\end{align}
+Indeed, for the last entry use $m\ge35$ or the extra unit
+argument above.
+
+A Steiner quadruple system on $26$ points contains each triple
+in exactly one block. Such systems exist~\cite{hanani}, and
+\texttt{twenty\_six} in \texttt{ci/identities.py} gives a system
+by $26$ starting blocks developed modulo $25$ with one fixed
+point. The checker counts $650$ distinct blocks and all $2600$
+triples once. Using a uniformly random injection of the $n$
+points into this system shows $23m\ge F$, since each four-set
+has probability $1/23$ of landing on a block.
+
+A four-set with $j$ holes contributes at least
+$1-j+\binom j2/2$ to the count of tetrahedra. Therefore
+\[
+  F\ge\db n4-(n-3)d+\frac12\sum_p\db{t_p}2
+   \ge\db n4-(n-3)d+
+        \frac14\left(\frac{9d^2}{\binom n2}-3d\right)
+\]
+by Cauchy--Schwarz and $\sum t_p=3d$.
+Adding $d$ to $3/23$ times this last polynomial gives a lower
+bound on $d+3m$. In the two rows $n=25,26$ this bound is
+decreasing up to $453,534$, respectively, and exceeds
+$D_n$ at those endpoints. Consequently
+\begin{equation}
+          l\le d\le u,\qquad l=454\ (n=25),\quad l=535\ (n=26).
+\label{eq:interval}
+\end{equation}
+
+\newpage
+\sect{6}{The two packing estimates}
+
+The first estimate $m\ge\sum_B W_1(B)$ uses Sections 2–3 on
+the family of tetrahedra. Use $d_i=c_{B-i}-1$. The second
+$m\ge\sum_B W_2(B)$ uses the residual sampling lemma and the
+integer recurrence in~\cite[Sections 4–7]{rot}. For the
+quadruple system and ambient order there, set
+\[
+ q=\begin{cases}
+ 16&14\le a\le17,\\
+ 20&18\le a\le20,\\
+ 22&21\le a\le22,\\
+ 26&23\le a\le26,
+ \end{cases}
+ \qquad N=\max(a,q).
+\]
+Use the affine system for $q=16$. The other systems and the
+pair counts in the derived triple system of order $25$ are
+checked in \texttt{ci/identities.py}. The sampling parameters
+depend only on the active points, padded to the indicated
+ambient order. Use the same six iterations and integer scale
+$K=10^{14}$ as in~\cite[Section 7]{rot}.
+
+\heading{Tables for the first estimate}
+Take $s=\max(a,\min(q,22))-4\ge a-4$. The table lists $KW_1$
+in lexicographic order of sorted quadruples in $\{0,\dots,s\}$.
+All functions $F_x$ start at zero. In the files with an explicit
+table of increments, row $x$ gives $K(F_x(j)-F_x(j-1))$ for
+$j=1,\ldots,3s$ and \texttt{crossing} specifies whether to use
+the positive prices $A_x$ from Section 3. Use these tables,
+labelled \texttt{potential-26-}$s$, for $n=26$ and
+$18\le a\le25$.
+
+For the other files use $A_x=0$. The integer increments are
+the successive running minima over $j$ of
+\[
+  \left\lfloor K\left(\frac34+\frac{x}{x+j}\right)
+   (b_{x+j-1}-b_{x+j})\right\rfloor .
+\]
+An estimate with coefficient zero in a case need not be
+computed for that case.
+
+\newpage
+\sect{7}{The incidence certificate}
+
+Use $L=10^{15}\binom{n-3}2$. Give each five-set $10^{15}$ per
+hole it contains. Give each tetrahedron the integer score
+\[
+             \big\lfloor 3L[(1-\theta) W_1(B)
+                                  +\theta W_2(B)]\big\rfloor,
+\]
+where $10^9\theta$ is the integer coefficient \texttt{hybrid}
+for that case and $0\le\theta\le1$. These scores sum to at most
+$L(d+3m)$. We make changes of nonpositive total. Their coefficients
+are in the files for the individual values of $n,a$, with missing
+ones zero.
+
+\heading{The original records}
+Use the scores and ranges of~\cite[Sections 5–7]{squares}
+with $A$ as in Section 4, omitting the rule \texttt{spread}.
+The records $V,P,G,U$ are on points, pairs, five-sets and
+six-sets respectively. The first three keep the number of marked
+points. There are also two records for each triple. $T$ holds its
+hole status, the three pair counts $t_p$, the colours of the
+points and, when present, its degree $c_f$. Record $Y$ counts
+the outside points blocking each of $0,1,2,3$ pairs with a hole.
+
+For a tetrahedron $B$, the first record holds its four face
+degrees. Record $Z$ counts the outside points extending exactly
+$0,1,2,4$ faces to another tetrahedron. Three extensions force
+the fourth. At least $b$ points have zero extensions.
+
+The square deductions in $U$ are used at ambient order $n$.
+The rules \texttt{mint} and \texttt{maxt} compare common and
+possible extensions to the minimum and maximum of $c_f-1$ over
+the four faces. The rule \texttt{bound} uses the upper bound
+$(n-4)t_p+4A+44r$ from the point caps, where $r$ counts marks
+in $p$. Each has nonnegative multiplier and nonpositive total.
+The other original changes have total zero.
+
+\newpage
+\heading{The new terms}
+Use the following additional rules. Except for \texttt{cross},
+\texttt{meet} and \texttt{side}, each multiplier is nonnegative.
+
+\heading{Meeting faces}
+For each pair of faces $f,g$ on a tetrahedron add
+$\texttt{meet}(c_f,c_g)$ in the first record, using sorted
+degrees. For every active triple $f$ subtract
+$c_f\sum_{p\subset f}\texttt{side}(c_f,t_p)$ in $T$, the sums here
+and below running over pairs. Require
+\[
+  \texttt{meet}(c,c')\le\texttt{side}(c,t)+\texttt{side}(c',t)
+       \quad(0\le t\le n-3-\max(c,c')).
+\]
+At a meeting with $p=f\cap g$ this range includes $t_p$, since
+the two triples and all completions through either triple
+require the corresponding triples on $p$. Each subtraction is
+therefore counted exactly as often as needed.
+
+\heading{Pairs and their active triples}
+For each unmarked pair $p$ with $t=t_p$, let $x$ of its holes
+have unmarked third point. Fix $r\ge2$. The number of active
+triples through $p$ with $c_f\ge r$ is at most
+\[
+    (a-2-x)\,\mathbf1_{\{r\le\min(a-3-x,n-3-t)\}} .
+\]
+Indeed each such triple requires its own third point and $r$
+other unmarked points making present triples with $p$.
+Using \texttt{served}$(t,r)$, add the count in $T$ and subtract
+this upper bound in $P$.
+
+\heading{Two holes outside a tetrahedron}
+For every $B$ and $p\subset B$ count twice each choice of two
+holes through $p$ with distinct outside points, in $U$. Subtract
+$c_f\sum_{p\subset f}\binom{t_p}2$ for every active $f$ in $T$.
+Each pair of $B$ occurs in two faces and all its holes are
+external. Thus the rule \texttt{cross} has total zero.
+
+\newpage
+\heading{Point caps with a four-set}
+For each four-set $B$, including sets which are not tetrahedra,
+distinguish $v\in B$ and let $i,j$ count the holes in $B$
+containing and avoiding $v$, respectively. With
+$\epsilon_v$ equal to one for a mark and zero otherwise,
+the rule \texttt{rootcap}$(i,j)$ uses
+\[
+                (n-4)(n-5)(d_v-A-22\epsilon_v)\le0 .
+\]
+For each hole $f$ at $v$ give every six-set containing $B\cup f$
+the amount $2,n-4,(n-4)(n-5)$ according as the union has
+size $4,5,6$. This gives exactly $(n-4)(n-5)$ per hole.
+Subtract $(n-5)(A+22\epsilon_v)$ in every five-set containing
+$B$, giving the other part of the rule.
+
+\heading{A link with a heavy point}
+Deriving at a point of the quadruple system gives a Steiner
+triple system on $25$ points. A uniform injection into it
+shows $F_v=|T_v'|\le 23p_v$. The rule \texttt{sts} uses
+\[
+         (n-5)(A-d_v)\{2F_v-23(H-d_v)\}\le0
+\]
+for each active $v$. The term free of $F_v$ goes in $V$.
+Add $8A(n-5)$ to each tetrahedron. For each tetrahedron $B$
+and hole $f$ within a six-set subtract $2(n-5)$ if $|B\cap f|=1$
+and $4$ if $|B\cap f|=2$, in $U$. The latter pair has $n-5$
+possible six-sets. Thus we have subtracted
+$2(n-5)\sum_v d_vF_v$ as required.
+
+\heading{The shadow}
+Add $52a$ once and subtract three in $T$ per active triple.
+The total is nonpositive by the shadow bound of Section 5,
+since an active triple contributes a pair in each of three
+active links. This is the rule \texttt{shadow}.
+
+\heading{The conditional shadow}
+Let $S$ denote the number of active triples. Put $p=D_n-105$
+and $g=\max(0,u-p)$. Use the following rule \texttt{extra}
+only when $g>0$.
+\[
+           g(52a-3S)+6a(d-p)\le0 .
+\]
+This holds by the shadow rule when $d\le p$. Otherwise $m\le34$
+and hence $3S\ge58a$, while $d-p\le g$. Use $2a\,d_v$ in
+record $V$ and $-3g$ for each active triple in $T$, and add
+$a(52g-6p)$ once.
+
+\newpage
+\heading{The interval}
+For \texttt{lb} and \texttt{ub} use $3l-\sum_v d_v$ and
+$\sum_v d_v-3u$ respectively. For \texttt{interval} use
+$3(d-l)(d-u)$. All three are nonpositive by~\eqref{eq:interval}.
+The following identity computes the quadratic term by point,
+pair and six-set records, writing $J$ for the number of ordered
+pairs of disjoint holes.
+\[
+       d^2=\sum_v d_v^2-2d-2\sum_p\db{t_p}2+J .
+\]
+The first sum counts ordered pairs with multiplicity equal to
+the size of their intersection. Equal holes give the adjustment
+$-2d$, while distinct holes sharing a pair give the other
+negative adjustment.
+
+\sect{8}{The finite comparison}
+
+The checker minimises each type of record separately, using
+the same letter for the minimum. In particular $U$ tests
+all $2\,136$ classes of six-sets, covering the $2^{20}$ masks,
+and $B_*$ denotes the minimum on the first tetrahedron record.
+The contribution from the two records for each tetrahedron
+is at least $B_*+Z$, and there are at most $\binom n4$
+tetrahedra. Thus
+\begin{align*}
+ L(d+3m)\ge M={}&
+ 52a\,w_{\rm shadow}+3l\,w_{\rm lb}-3u\,w_{\rm ub}
+                 +3lu\,w_{\rm interval}\\
+ &+a(52g-6p)\,w_{\rm extra}\\
+ &+\sum_i\db a{5-i}\db bi G_i+\sum_i\db a{1-i}\db bi V_i
+            +\sum_i\db a{2-i}\db bi P_i\\
+ &+\db n3(T+Y)+\db n4\min(0,B_*+Z)+\db n6U ,
+\end{align*}
+where the $w$'s are the indicated multipliers. Each sum runs
+over feasible mark counts. It is harmless for two minima for
+one object to occur at different values.
+
+
+\newpage
+\heading{Results}
+Write $L_n=10^{15}\binom{n-3}2$. For each order
+the following table gives the least excess over the target
+$D_n L_n$ and the active count $a_*$ at which it occurs.
+The minimum is taken over every integer $a$ from $14$ through
+$n$. Only the target column has a factor of $10^{15}$ removed.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$n$ & Cases & $D_n L_n/10^{15}$ & $a_*$ & $\min_a(M-D_n L_n)$\\
+\midrule
+$25$&$12$&$221\,529$&$23$&$56\,084\,745\,323\,508\,399$\\
+$26$&$13$&$275\,011$&$21$&$5\,122\,675\,433\,148\,555$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The full list of exact integer bounds for the 25 cases is in
+\texttt{counts.txt}. In every case $L_n(d+3m)\ge M>D_nL_n$,
+contrary to~\eqref{eq:target}. The proof of Theorem 1 is complete.
+\proofend
+
+\heading{Reproduction}
+At the root of the repository run
+\begin{center}
+\begin{tabular}{@{}l@{}}
+\texttt{python3 -B -O ci/check.py}\\
+\texttt{python3 -B -O ci/transfers.py}\\
+\texttt{python3 -B -O ci/identities.py}\\
+\texttt{python3 -B -O ci/negative.py}
+\end{tabular}
+\end{center}
+
+We used linear programming and eigenvectors of local moment
+matrices to find the coefficients. The first command checks
+the degree increments, indices and signs, computes all minima
+and reproduces the table using only integer and rational
+arithmetic. It checks the packing lemma inequalities as well.
+The second checks the residual inequalities by direct maximisation
+over all nodes. The third checks the designs and tests the counts
+and squares on examples. The fourth tests corrupted inputs.
+
+\newpage
+\sect{9}{Dependencies and credits}
+
+The argument uses the earlier twenty-four-point theorem,
+its residual sampling estimate and the score identities
+from~\cite{rot,squares}, with their dependencies. The link
+reduction comes from Davis and contributors~\cite{dav}.
+The link and covering estimates rely on~\cite{nine,ten,tight,defects}.
+The new finite calculations cover the two increments, the
+packing tables, and the 25 incidence certificates.
+
+\heading{Acknowledgements}
+Javi Lopez directed the work and used OpenAI Codex extensively
+in research, proof development, coding, testing and writing.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{4pt}
+\bibitem{dav} C. Davis and contributors.
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/9a18b679ae4035ffba65a6470a998b47b4fe9e46/research/erdos-719-clique-decomposition/LINK-REDUCTION.md}{A link reduction and necessary conditions for Erdős--Sauer}, 12 December 2026.
+\bibitem{er} P. Erdős.
+\href{https://users.renyi.hu/~p_erdos/1981-16.pdf\#page=8}{On the combinatorial problems which I would most like to see solved}.
+Combinatorica \textbf{1} (1981), 25--42, Section IV.3.
+\bibitem{hanani} H. Hanani. \href{https://doi.org/10.4153/CJM-1960-013-3}{On quadruple systems}. Canadian Journal of Mathematics \textbf{12} (1960), 145--157.
+\bibitem{nine} J. Lopez. \href{https://github.com/Javilop/erdos-719-link-covers/blob/6929656f4423321bcf5b69bb7e81b2a28060f6a1/nine.pdf}{Packing nine triples and nineteen four-sets}, 17 December 2026.
+\bibitem{defects} J. Lopez. \href{https://github.com/Javilop/erdos-719-shadow-defects/blob/71f0b0d7997cb7d095626c3cf09d9dec83f31395/paper.pdf}{Packing and covering near a triple shadow}, 19 December 2026.
+\bibitem{tight} J. Lopez. \href{https://github.com/Javilop/erdos-719-tight-families/blob/08dab950350e33a88115d428701059229bbee3c3/paper.pdf}{Tight families of four-sets and the bound through twenty-nine}, 19 December 2026.
+\bibitem{rot} J. Lopez. \href{https://github.com/Javilop/erdos-719-rotational-design/blob/55c47fb2daec7b7f2e7dce58b46f50e9426c5649/paper.pdf}{Residual degrees in tetrahedron packings}, 19 December 2026.
+\bibitem{ten} J. Lopez. \href{https://github.com/Javilop/erdos-719-twenty-one/blob/dcefb839b33b163effcc9dcff3b4b9c95b03f050/paper.pdf}{Ten triples after deletion and twenty-one four-sets}, 18 December 2026.
+\bibitem{squares} J. Lopez. \href{https://github.com/Javilop/erdos-719-local-squares/blob/ae903cc0c1006bc786fc98ef393266d6b2e6dfc5/paper.pdf}{Local squares and tetrahedron packings}, 19 December 2026.
+\end{thebibliography}
+\endgroup
+\end{document}
