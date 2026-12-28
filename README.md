@@ -14,6 +14,10 @@ The packing lemma in Sections 2–3 applies to arbitrary families of uniform set
 
 The finite application uses a second packing estimate based on Steiner systems, a link argument and exact counts on up to six points. Section 4 proves the two increment bounds $T_{25}-T_{24}\ge153$ and $T_{26}-T_{25}\ge166$ by cloning one point and counting cliques in its complementary link. Sections 5–8 combine these estimates in 25 incidence certificates.
 
+## Checking the packing lemma
+
+The [new guide](REVIEW-pxgyad.md) proves the Johnson-neighbourhood comparison and separates the transfer from the later residual estimate. A [second calculation](ci/mixed.py) checks the first potential and its combination with the residual bound on each of the 25 rows at orders 25 and 26. The [endpoint comparisons](mixed.txt) keep all other prices fixed. The previous order and covering inputs are unchanged.
+
 ## Reproduce the arithmetic
 
 Use Python 3.11 or later with only its standard library. The checker uses integers and exact fractions. It requires neither an optimizer nor a computer algebra package.

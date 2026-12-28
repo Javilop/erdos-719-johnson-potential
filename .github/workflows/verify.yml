@@ -21,6 +21,8 @@ jobs:
           python3 -B -O ci/check.py | tee results/counts.txt
           diff -u counts.txt results/counts.txt
           python3 -B -O ci/transfers.py | tee results/transfers.txt
+          python3 -B ci/mixed.py | tee results/mixed.txt
+          diff -u mixed.txt results/mixed.txt
           python3 -B -O ci/identities.py | tee results/identities.txt
           python3 -B -O ci/negative.py | tee results/negative.txt
           { echo '### Finite arithmetic'; echo '~~~text'; cat results/counts.txt results/transfers.txt results/identities.txt results/negative.txt; echo '~~~'; } >> "$GITHUB_STEP_SUMMARY"
