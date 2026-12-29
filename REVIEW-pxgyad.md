@@ -103,3 +103,23 @@ As a diagnostic the last two columns replace the mixing parameter in the whole r
 With the other prices fixed, the first estimate alone suffices at $(26,23)$ and $(26,24)$. The second suffices at $(26,15)$, $(26,16)$ and $(26,17)$. The remaining twenty rows all need more than either endpoint with those coefficients.
 
 The separate [counting argument for the increments](https://github.com/Javilop/erdos-719-active-points/blob/edafca9160d1273f0e56ad946e26888124161b4a/REVIEW-edzezn.md) derives the score comparison giving 153 and 166 here, then 180 at order 27. The [replay](https://github.com/Javilop/erdos-719-active-points/actions/runs/52297293050) uses the two published tables from this article unchanged.
+
+## 4. Which residual tables enter the bound?
+
+The [20 December supplement review](https://erdosproblemaday.com/submission/pefvq6) covers the residual inequality for arbitrary families of four-sets, at nine pairs of parameters. This section identifies the five pairs that occur here. The underlying [recurrence](ci/residual.py) is byte-identical to [the supplement's code](https://github.com/Javilop/erdos-719/blob/09c5e020355ae96ce2e2e1024729d00ee96a95b1/supplements/residual-sampling/checks/residual.py).
+
+Let $a$ be the number of active vertices. Add $N-a$ vertices in no block. The set of blocks and its conflict graph stay the same, so the packing number $m$ and the four incident degrees of each original block stay the same. Apply the residual estimate on $N$ vertices with the indicated $q$. Each sorted key $p_i=c_i-1$ lies in $[1,a-4]$, within the table domain $[0,N-4]$. The [block generator](ci/check.py#L204-L225) indexes that table after this subtraction. The scale $10^{14}$ and all six iterations agree.
+
+| Active vertices | $N$ | $q$ | Cases at orders 25 and 26 | Cases with nonzero residual weight | Table size |
+|---|---:|---:|---:|---:|---:|
+| 14–16 | 16 | 16 | 6 | 6 | 1,820 |
+| 17 | 17 | 16 | 2 | 2 | 2,380 |
+| 18–20 | 20 | 20 | 6 | 6 | 4,845 |
+| 21–22 | 22 | 22 | 4 | 4 | 7,315 |
+| 23–26 | 26 | 26 | 7 | 5 | 14,950 |
+
+At $(26,23)$ and $(26,24)$ the residual coefficient is zero. In the other 23 cases Section 3 applies a single mixing coefficient to the whole case. The five tables contain 31,310 weights, including entries not needed by those cases.
+
+Run `python3 -IBS ci/sampling_link.py`. The [test](ci/sampling_link.py) checks the choices of parameters in all 25 certificates, compares the profile sets and ordered table digests with [profiles.out](https://github.com/Javilop/erdos-719/blob/09c5e020355ae96ce2e2e1024729d00ee96a95b1/supplements/residual-sampling/checks/profiles.out), and rejects a transposition preserving the sum and minimum. [The offline reference](sampling-reference.txt) is an exact copy of that output.
+
+This comparison identifies the residual input only. The first packing bound, order 24, the increments and the score inequalities are separate steps. Javi Lopez directed this work. OpenAI Codex wrote the comparison and this note.

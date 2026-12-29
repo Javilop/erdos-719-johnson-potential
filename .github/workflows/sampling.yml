@@ -1,0 +1,21 @@
+name: Match residual sampling tables to the 25 certificates
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+
+jobs:
+  sampling:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Compare W2 with the pinned supplement
+        run: |
+          set -euo pipefail
+          sha256sum --check SHA256SUMS
+          python3 -IBS ci/sampling_link.py | tee scope.txt
+          grep -Fx '25 cases, 23 positive coefficients, 31,310 weights. Transposition rejected.' scope.txt
+          { echo '### Residual sampling tables'; echo '~~~text'; cat scope.txt; echo '~~~'; } >> "$GITHUB_STEP_SUMMARY"
