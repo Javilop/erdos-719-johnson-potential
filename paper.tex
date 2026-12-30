@@ -275,7 +275,7 @@ $n$ & $C_n$ & $\Delta_{n-1}$ & $\Delta_n$ & $A$ & $D_n$\\
 
 \heading{Proof}
 Take the rows in order, starting with $\Delta_{24}=140$
-from~\cite[Section 2]{rot}. Suppose $T_n-T_v\le\delta$ with
+from Appendix~A. Suppose $T_n-T_v\le\delta$ with
 $v=n-1$ and $\delta=\Delta_n-1$. In an extremal
 tetrahedron-free family on $v$ points, call missing triples holes.
 Their number is at most $z_*=\binom v3-C_n+\delta$.
@@ -789,5 +789,57 @@ Combinatorica \textbf{1} (1981), 25--42, Section IV.3.
 \bibitem{ten} J. Lopez. \href{https://github.com/Javilop/erdos-719-twenty-one/blob/dcefb839b33b163effcc9dcff3b4b9c95b03f050/paper.pdf}{Ten triples after deletion and twenty-one four-sets}, 18 December 2026.
 \bibitem{squares} J. Lopez. \href{https://github.com/Javilop/erdos-719-local-squares/blob/ae903cc0c1006bc786fc98ef393266d6b2e6dfc5/paper.pdf}{Local squares and tetrahedron packings}, 19 December 2026.
 \end{thebibliography}
+\endgroup
+\newpage
+\begingroup
+\linespread{1.08}\selectfont
+\setlength{\parskip}{5pt}
+\sect{A}{Starting the increment argument at order 24}
+\emph{We prove $T_{24}-T_{23}\ge140$ directly.} This supplies the
+initial value in Section~4. See also~\cite[Section 2]{rot} and
+the complement-link argument in~\cite{squares}.
+
+Suppose the increment is at most $139$. In an extremal
+tetrahedron-free family on 23 points write $t=T_{23}$ and
+$z=\binom{23}3-t$. At $x$ let $e_x$ be its degree and $G_x$
+the graph of pairs forming a missing triple with $x$.
+Clone $x$ and add a triple through both copies for each point of
+a largest clique in $G_x$. A tetrahedron through one copy would
+already exist. One through both would require a pair of the clique
+to form a present triple with $x$. Thus $e_x+\omega(G_x)\le139$.
+In particular $G_x$ has an edge since $\binom{22}2>139$.
+Hence $e_x\le137$. Using $C_{24}=1184$ from Section~4 gives
+\[
+ 1045=1184-139\le t\le \lfloor23\cdot137/3\rfloor=1050 .
+\]
+Let $t_{xy}=\deg_{G_x}(y)=t_{yx}$ and $\ell_x=137-e_x$.
+Put $P=\sum_{x<y}\binom{t_{xy}}2$ and let $A$ count triangles
+summed over the graphs $G_x$. A four-set with $r$ missing
+triples contributes $\binom r2$ to $P$ and $\binom r3$ to $A$.
+Since $1\le r\le4$ and $\binom r3\ge\binom r2-r+1$,
+\[
+ A\ge P-20z+\binom{23}4 .
+\]
+The neighbourhood of $y$ in $G_x$ has clique number at most
+$1+\ell_x$. Twice its number of edges is at most
+$t_{xy}^2(1-1/(1+\ell_x))$ by Turán's graph theorem.
+Each triangle is counted at three vertices. Summing over ordered
+pairs and using $\sum_{x\ne y}t_{xy}^2=4P+6z$ gives
+\[
+ 6A\le4P+6z-\sum_x\frac{\sum_{y\ne x}t_{xy}^2}{1+\ell_x}.
+\]
+Now $\sum_{y\ne x}t_{xy}=2(94+\ell_x)$. Cauchy's inequality
+and the preceding bounds imply
+\[
+ 2P-126z+6\binom{23}4+
+ \sum_x\frac{4(94+\ell_x)^2}{22(1+\ell_x)}\le0 .
+\]
+Minimise the two variable sums separately. Balance the 253
+values $t_{xy}$ of sum $3z$ and the 23 slacks of sum $3151-3t$
+between the two nearest integers to each mean. This gives
+lower bounds by convexity, since $(94+s)^2/(1+s)=s+187+93^2/(1+s)$.
+For $t=1045,\ldots,1050$ the floors of the resulting lower bounds
+are $2659,5095,7531,9967,12404,14840$, respectively. All six
+are positive, a contradiction.\proofend
 \endgroup
 \end{document}

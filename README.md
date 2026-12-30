@@ -4,6 +4,8 @@ Javi Lopez · 19 December 2026
 
 [Article](paper.pdf) · [Source](paper.tex) · [Exact counts](counts.txt) · [Certificates](data/) · [Verification workflow](.github/workflows/verify.yml)
 
+**30 December 2026.** [Appendix A](paper.pdf#page=19) supplies a direct proof of the initial increment $T_{24}-T_{23}\ge 140$ used in Section 4. Run `python3 -IB ci/start24.py` to reproduce the six lower bounds with exact fractions. The subsequent increments and certificates are unchanged.
+
 Every family of $h$ triples on $25\le n\le 26$ points satisfies
 
 $$h-3m\le T_n,$$
