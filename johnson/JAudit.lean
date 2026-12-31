@@ -1,0 +1,32 @@
+import JPacking
+
+#print axioms Johnson.edge.unique
+#print axioms Johnson.triangle
+#print axioms Johnson.twins_symm
+#print axioms Johnson.apart
+#print axioms Johnson.losses
+#print axioms Johnson.face_degree
+#print axioms Johnson.remove_partition
+#print axioms Johnson.twin_turns
+#print axioms Johnson.twin_count
+#print axioms Johnson.common_le
+#print axioms Johnson.common_zero
+#print axioms Johnson.overlap_eq
+#print axioms Johnson.size_nb
+#print axioms Johnson.degree_after
+#print axioms Johnson.loss_cap
+#print axioms Johnson.profile_after
+#print axioms Johnson.two_sums
+#print axioms Johnson.Table.gain_le
+#print axioms Johnson.Table.total_gain
+#print axioms Johnson.Table.credit_eq
+#print axioms Johnson.Table.bridge
+#print axioms Johnson.Table.credit_bound
+#print axioms Johnson.Table.charges
+#print axioms Johnson.Table.row_budget
+#print axioms Johnson.Table.income_swap
+#print axioms Johnson.Table.average
+#print axioms Johnson.Table.pack
+#print axioms Johnson.degree_bound
+#print axioms Johnson.edge_of_face
+#print axioms Johnson.johnson

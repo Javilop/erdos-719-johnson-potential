@@ -18,6 +18,8 @@ The finite application uses a second packing estimate based on Steiner systems, 
 
 ## Checking the packing lemma
 
+[Lean proof of the first packing bound](JOHNSON.md) and a separate exact check of the integer price witnesses for all tables at orders 25 to 27. The Lean proof constructs a packing from the local test inequalities.
+
 The [new guide](REVIEW-pxgyad.md) proves the Johnson-neighbourhood comparison and separates the transfer from the later residual estimate. A [second calculation](ci/mixed.py) checks the first potential and its combination with the residual bound on each of the 25 rows at orders 25 and 26. The [endpoint comparisons](mixed.txt) keep all other prices fixed. The previous order and covering inputs are unchanged.
 
 ## Reproduce the arithmetic

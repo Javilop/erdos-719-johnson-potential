@@ -1,0 +1,53 @@
+name: Erdős 719 Johnson packing lemma and exact price tables
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - name: Check out verification files
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Read only the pinned data for the additional order
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: Javilop/erdos-719-active-points
+          ref: edafca9160d1273f0e56ad946e26888124161b4a
+          path: inputs27
+          persist-credentials: false
+          sparse-checkout: data
+      - name: Install pinned Lean release
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl --retry 4 -fsSL -o lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst
+          echo "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb  lean.tar.zst" | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          rm lean.tar.zst
+          echo "$RUNNER_TEMP/lean-4.36.0-linux/bin" >> "$GITHUB_PATH"
+      - name: Verify the two sets of inputs and generate candidate prices
+        run: |
+          set -euo pipefail
+          sha256sum --check SHA256SUMS
+          (cd inputs27 && sha256sum --check ../johnson/order27.sha256)
+          python3 -IBS johnson/propose.py "$RUNNER_TEMP/witness" --order27 inputs27
+      - name: Check every oriented loss and transfer by exact arithmetic
+        run: |
+          set -euo pipefail
+          python3 -IBS johnson/judge.py "$RUNNER_TEMP/witness" --order27 inputs27 | tee result.txt
+          diff -u johnson/expected.txt result.txt
+      - name: Record text witnesses for independent replay
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: johnson-prices
+          path: ${{ runner.temp }}/witness
+          if-no-files-found: error
+      - name: Prove the Johnson neighbourhood lemma and replay the proof
+        run: python3 -uIBS johnson/replay.py
